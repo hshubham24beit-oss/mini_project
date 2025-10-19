@@ -1,0 +1,66 @@
+{# news/templates/news/footer.html #}
+
+{% load static %}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-columns">
+
+      <div class="footer-col about">
+        <h4>About</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/about/mission/">Our Mission</a></li>
+          <li><a href="/about/editorial/">Editorial Policy</a></li>
+          <li><a href="/careers/">Careers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col categories">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="{% url 'news:category' 'world' %}">World</a></li>
+          <li><a href="{% url 'news:category' 'india' %}">India</a></li>
+          <li><a href="{% url 'news:category' 'sports' %}">Sports</a></li>
+          <li><a href="{% url 'news:category' 'technology' %}">Technology</a></li>
+          <li><a href="{% url 'news:category' 'entertainment' %}">Entertainment</a></li>
+          <li><a href="{% url 'news:category' 'business' %}">Business</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col quick">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/advertise/">Advertise</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col follow">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook" class="social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="X" class="social"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram" class="social"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <h4 style="margin-top:18px;">Newsletter</h4>
+        <p class="muted">Subscribe to get top headlines daily</p>
+
+        <form method="post" action="{% url 'news:subscribe' %}" class="newsletter-form">
+          {% csrf_token %}
+          <input type="email" name="email" placeholder="Your email address" required autocomplete="email">
+          <button type="submit" class="btn-sub">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">© {{ now.year }} News Portal — All rights reserved.</div>
+      <div class="credits">Made with ❤️ | <a href="/about/">About</a></div>
+    </div>
+  </div>
+</footer>

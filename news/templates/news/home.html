@@ -1,27 +1,28 @@
 {% extends "news/base.html" %}
 {% load static %}
-{% block title %}Home - Pillai's News{% endblock %}
+
+{% block title %}Home - NEWS PORTAL{% endblock %}
 
 {% block content %}
 <div class="layout">
   <!-- left: main content -->
   <div>
     <div class="hero">
-      <div class="hero-top">
+      <div class="hero-top" style="position: relative; display: flex; align-items: center; justify-content: flex-start; min-height: 70vh;">
         {% if news_list and news_list.0.image %}
           <img src="{{ news_list.0.image.url }}" class="hero-img" alt="">
         {% else %}
           <img src="{% static 'images/hero-placeholder.jpg' %}" class="hero-img" alt="">
         {% endif %}
-        <div class="hero-content">
+        <div class="hero-content" style="position: absolute; left: 5%; top: 50%; transform: translateY(-50%); max-width: 50%;">
           {% if news_list %}
             <h1>{{ news_list.0.title }}</h1>
             <div class="meta">{{ news_list.0.created_at|date:"F j, Y" }}</div>
             <p style="color:var(--muted); margin-top:10px;">{{ news_list.0.content|truncatewords:30 }}</p>
-            <a href="{% url 'news-detail' news_list.0.id %}" style="display:inline-block;margin-top:12px;font-weight:700;color:var(--brand);text-decoration:none;">Read more →</a>
-          {% else %}
-            <h1>Welcome to Pillai's News</h1>
-            <p style="color:var(--muted)">No articles yet. Add some from the admin panel.</p>
+           <a href="{% url 'news:news-detail' p.id %}">Read</a> 
+            <h1 style="font-size:2.5rem; font-weight:700;">Welcome to Pillai's News</h1>
+            <p style="color:var(--muted); font-size:1.1rem; margin-top:10px;">No articles yet. Add some from the admin panel.</p>
+            <p style="color:var(--muted); font-size:1.1rem;">No news available. Add items via the admin.</p>
           {% endif %}
         </div>
       </div>

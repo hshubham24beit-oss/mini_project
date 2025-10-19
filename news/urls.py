@@ -1,9 +1,11 @@
-# news/urls.py
 from django.urls import path
 from . import views
 
+app_name = 'news'
+
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('category/<int:category_id>/', views.category_news, name='category-news'),
-    path('news/<int:news_id>/', views.news_detail, name='news-detail'),
+    path('', views.home, name='home'),                           # root homepage
+    path('category/<slug:slug>/', views.category_news, name='category'),
+    path('subscribe/', views.subscribe, name='subscribe'),
+    path('article/<int:id>/', views.news_detail, name='news-detail'),
 ]
